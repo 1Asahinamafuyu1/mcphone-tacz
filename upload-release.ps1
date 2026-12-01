@@ -135,23 +135,41 @@ if (Test-Path $changelogPath) {
     $changelog = Get-Content $changelogPath -Raw -Encoding UTF8
 }
 
-$body = @{
+$payload = @{
     tag_name   = $tag
     name       = "MCphone Gun Terminal $version"
     body       = $changelog
     prerelease = $true
-} | ConvertTo-Json -Depth 5
+}
+$json = $payload | ConvertTo-Json -Depth 5 -Compress
+# Send UTF-8 bytes explicitly: PowerShell 5.1 encodes a plain string body as ASCII, which
+# turns any non-ASCII character into '?' and can make GitHub answer 422.
+$bytes = [System.Text.Encoding]::UTF8.GetBytes($json)
 
 try {
     $release = Invoke-RestMethod -Method Post -Uri "https://api.github.com/repos/$slug/releases" `
-        -Headers $headers -Body $body -ContentType 'application/json'
+        -Headers $headers -Body $bytes -ContentType 'application/json; charset=utf-8'
     Write-Host ('Release created: {0}' -f $release.html_url) -ForegroundColor Green
 } catch {
     Write-Host ''
-    Write-Host 'Could not create the release. Reasons that actually happen:' -ForegroundColor Red
-    Write-Host '  - 422: a release for this tag already exists (delete it on the web page, then rerun)' -ForegroundColor Red
-    Write-Host '  - 401/403: the token is wrong, expired, or lacks the repo scope' -ForegroundColor Red
-    Write-Host ('  server said: {0}' -f $_.Exception.Message) -ForegroundColor DarkGray
+    Write-Host 'Could not create the release. The server said:' -ForegroundColor Red
+    $detail = ''
+    try {
+        $resp = $_.Exception.Response
+        if ($resp) {
+            $stream = $resp.GetResponseStream()
+            $reader = New-Object System.IO.StreamReader($stream)
+            $detail = $reader.ReadToEnd()
+        }
+    } catch { }
+    if ($detail) {
+        Write-Host $detail -ForegroundColor DarkYellow
+    } else {
+        Write-Host ('  {0}' -f $_.Exception.Message) -ForegroundColor Red
+    }
+    Write-Host ''
+    Write-Host 'Most common: 422 with "already_exists means the tag is already released",' -ForegroundColor Yellow
+    Write-Host 'or 422 with "Validation Failed" listing the field GitHub did not like.' -ForegroundColor Yellow
     exit 1
 }
 
