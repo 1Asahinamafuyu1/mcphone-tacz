@@ -26,3 +26,8 @@ bin/
 *.log
 .DS_Store
 Thumbs.db
+
+# local upload helpers (not part of the mod)
+diagnose.txt
+diagnose.ps1
+诊断.bat
