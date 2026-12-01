@@ -14,9 +14,8 @@ libs/*.jar
 # Built jar in the repo root (the Release asset, not source)
 /*.jar
 
-# Packaging staging directories
-github-stage/
-curseforge-stage/
+# Packaging output snapshots (the jar inside them is a build artifact)
+release/
 
 # IDE
 .idea/
@@ -42,3 +41,6 @@ upload-release.ps1
 upload-release.bat
 publish-release.ps1
 发布Release.bat
+
+# Personal release notes (contains local paths and incident notes, not for the public repo)
+上线总结.md
