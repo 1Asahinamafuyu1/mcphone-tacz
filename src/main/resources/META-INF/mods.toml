@@ -1,0 +1,41 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+logoFile="logo.png"
+description='''${mod_description}'''
+
+[[dependencies.${mod_id}]]
+    modId="forge"
+    mandatory=true
+    versionRange="${forge_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# The App only exists inside MCphone. Both sides, because the store keeps the purchase.
+[[dependencies.${mod_id}]]
+    modId="mcphone"
+    mandatory=false
+    versionRange="${mcphone_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+# Gun data comes from TaCZ. Without it the App reports "TaCZ not installed" instead of crashing.
+[[dependencies.${mod_id}]]
+    modId="tacz"
+    mandatory=false
+    versionRange="${tacz_version_range}"
+    ordering="AFTER"
+    side="CLIENT"

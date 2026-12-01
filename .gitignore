@@ -1,0 +1,28 @@
+# Build output
+build/
+out/
+run/
+run-data/
+
+# Gradle
+.gradle/
+.gradle-home/
+
+# Local dependency jars — not redistributable, see libs/README.md
+libs/*.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+
+# OS / logs
+*.log
+.DS_Store
+Thumbs.db
