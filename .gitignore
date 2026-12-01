@@ -8,8 +8,15 @@ run-data/
 .gradle/
 .gradle-home/
 
-# Local dependency jars — not redistributable, see libs/README.md
+# Local dependency jars, not redistributable (see libs/README.md)
 libs/*.jar
+
+# Built jar in the repo root (the Release asset, not source)
+/*.jar
+
+# Packaging staging directories
+github-stage/
+curseforge-stage/
 
 # IDE
 .idea/
@@ -27,7 +34,11 @@ bin/
 .DS_Store
 Thumbs.db
 
-# local upload helpers (not part of the mod)
+# Local upload / diagnose helpers, not part of the mod
 diagnose.txt
 diagnose.ps1
 诊断.bat
+upload-release.ps1
+upload-release.bat
+publish-release.ps1
+发布Release.bat
